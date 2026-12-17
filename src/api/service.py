@@ -28,10 +28,13 @@ from api.ner import get_entities_batch
 
 logger = logging.getLogger(__name__)
 
-# The exports live in the shared data/ folder at the repository root.
+# The exports live in the shared data/ folder at the repository root, one
+# subfolder per report. This default points at report-1's export; set
+# BENCHMARK_DB to use a different one (e.g. report-2's).
 DEFAULT_DB_PATH = str(
     Path(__file__).resolve().parents[2]
     / "data"
+    / "report-1"
     / "benchmark-2026-07-13-to-2026-09-22.sqlite"
 )
 

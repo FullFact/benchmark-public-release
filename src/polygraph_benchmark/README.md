@@ -30,13 +30,13 @@ export, read-only, and keeps anything the pipeline would write in memory.
 
 ## Running
 
-From the repository root, with the export unzipped into `data/`:
+From the repository root, with the export unzipped into `data/report-1/`:
 
 ```sh
 uv sync
 uv run polygraph-benchmark --start-date 2026-09-22 --output scores.json
 ```
 
-To use a different export, set `BENCHMARK_DB`. The export already contains atoms for
-every response, so extraction is skipped. 
+To use a different export (e.g. `data/report-2/...`), set `BENCHMARK_DB`. The export
+already contains atoms for every response, so extraction is skipped.
 Running it needs GEMINI_API_KEY to extract atoms.

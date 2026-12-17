@@ -15,7 +15,7 @@ running against the same file, or the write may hit "database is locked".
 
 Usage:
     uv run python src/explorer/import_analysis.py
-    uv run python src/explorer/import_analysis.py --csv data/direct_replies.csv
+    uv run python src/explorer/import_analysis.py --csv data/report-1/direct_replies.csv
 """
 
 import argparse
@@ -27,7 +27,7 @@ from pathlib import Path
 from api.service import DEFAULT_DB_PATH
 
 DEFAULT_CSV_PATH = (
-    Path(__file__).resolve().parents[2] / "data" / "s1_direct_replies.csv"
+    Path(__file__).resolve().parents[2] / "data" / "report-1" / "s1_direct_replies.csv"
 )
 
 # the opening of the response, as the external script cut and normalised it

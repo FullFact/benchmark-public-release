@@ -41,7 +41,9 @@ FALSEHOOD_DIMENSIONS = {
 }
 FALSEHOODS = "falsehoods"
 
-ATOM_OFFSETS_PATH = Path(__file__).resolve().parents[2] / "data" / "atom_offsets.csv"
+ATOM_OFFSETS_PATH = (
+    Path(__file__).resolve().parents[2] / "data" / "report-1" / "atom_offsets.csv"
+)
 # how far into the response its last essential atom appears: as a fraction of
 # the response's length, and as a raw word count
 INFO_LOCATION = "info_location"

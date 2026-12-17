@@ -7,11 +7,12 @@ in-memory DataFrame (and never touch the SQLite connection, which can't be
 shared across threads).
 
 Usage:
-    uv run python src/explorer/app.py [--port 8000]
+    uv run python src/explorer/app.py [--port 8000] [--db path/to/export.sqlite]
 then open http://localhost:8000
 """
 
 import argparse
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -20,6 +21,7 @@ from litestar import Litestar, MediaType, get
 from litestar.datastructures import State
 from litestar.exceptions import ValidationException
 
+from api.service import DEFAULT_DB_PATH
 from explorer.factuality_viewer import (
     filter_by_model,
     filter_by_tag,
@@ -87,8 +89,7 @@ async def get_questions(state: State, model: str | None = None) -> list[dict]:
     if model:
         df = filter_by_model(model, df)
     return [
-        state.questions[question_id]
-        for question_id in sorted(set(df["question_id"]))
+        state.questions[question_id] for question_id in sorted(set(df["question_id"]))
     ]
 
 
@@ -177,9 +178,7 @@ async def get_question_table(
     # every model combined), or one column per model for a dimension
     if (model is None) == (dimension is None):
         raise ValidationException("Give exactly one of model or dimension")
-    table = question_table(
-        state.df, None if model == ALL_MODELS else model, dimension
-    )
+    table = question_table(state.df, None if model == ALL_MODELS else model, dimension)
     for row in table["rows"]:
         question = state.questions[row["question_id"]]
         row["question"] = question["question"]
@@ -210,4 +209,7 @@ app = Litestar(
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Benchmark score explorer")
     parser.add_argument("--port", type=int, default=8000)
-    uvicorn.run(app, port=parser.parse_args().port)
+    parser.add_argument("--db", type=Path, default=Path(DEFAULT_DB_PATH))
+    args = parser.parse_args()
+    os.environ["BENCHMARK_DB"] = str(args.db)
+    uvicorn.run(app, port=args.port)

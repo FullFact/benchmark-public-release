@@ -1,9 +1,9 @@
 """Demo: summarise the benchmark questions, atoms etc.
 
 Reads from the local SQLite file via the PolygraphResponseService.
-Run from the report-1 folder with:
+Run from the repository root with:
 
-    uv run python scripts/demo_data_reports.py
+    uv run python data/report-1/scripts/demo_data_reports.py
 """
 
 from datetime import date

@@ -37,7 +37,10 @@ from pathlib import Path
 from api.service import DEFAULT_DB_PATH
 
 DEFAULT_STRUCTURE_PATH = (
-    Path(__file__).resolve().parents[2] / "data" / "essential_score_structure.json"
+    Path(__file__).resolve().parents[2]
+    / "data"
+    / "report-1"
+    / "essential_score_structure.json"
 )
 
 

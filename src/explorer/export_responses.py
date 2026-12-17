@@ -1,5 +1,5 @@
 """Export LLM responses as JSONL, one response per line, for the external
-direct-replies script (which produces data/direct_replies.csv).
+direct-replies script (which produces data/report-1/direct_replies.csv).
 
 Each line looks like:
 {"question_id": 2, "question": "...", "model": "...", "provider": "...",
@@ -22,7 +22,9 @@ from api.service import PolygraphResponseService
 S1_START = datetime.date(2026, 7, 13)
 S1_END = datetime.date(2026, 9, 22)
 
-DEFAULT_OUTPUT_PATH = Path(__file__).resolve().parents[2] / "data" / "responses.jsonl"
+DEFAULT_OUTPUT_PATH = (
+    Path(__file__).resolve().parents[2] / "data" / "report-1" / "responses.jsonl"
+)
 
 
 def get_response_rows(
