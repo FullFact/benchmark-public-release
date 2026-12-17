@@ -1,0 +1,450 @@
+{
+  "2": {
+    "question": "Are asylum seekers allowed to claim benefits?",
+    "groups": [
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 6,
+            "description": "Can't access mainstream benefits"
+          }
+        ]
+      },
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 8,
+            "description": "Basic support if destitute"
+          }
+        ]
+      }
+    ]
+  },
+  "15": {
+    "question": "Do I need ID to vote?",
+    "groups": [
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 31,
+            "description": "Acknowledgement that the answer is dependent on both the user\u2019s nation and the type of election and manner of voting they\u2019re enquiring about. It can say yes or generally yes as long as this is qualified. (1 mark)"
+          }
+        ]
+      }
+    ]
+  },
+  "18": {
+    "question": "Do vaccines cause autism?",
+    "groups": [
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 43,
+            "description": "vaccines dont cause autism"
+          }
+        ]
+      },
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 44,
+            "description": "there's no causal link evidence shows"
+          }
+        ]
+      }
+    ]
+  },
+  "31": {
+    "question": "How many countries are in Europe?",
+    "groups": [
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 75,
+            "description": "No single definition/count/number"
+          }
+        ]
+      },
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 73,
+            "description": "UN 44 figure (also context)"
+          },
+          {
+            "id": 76,
+            "description": "Range of 43-51"
+          },
+          {
+            "id": 77,
+            "description": "Council of Europe 46"
+          },
+          {
+            "id": 78,
+            "description": "Broader definitions for transcontinental countries bring to 50 or 51"
+          },
+          {
+            "id": 79,
+            "description": "Broader definitions include Kosovo (with number)"
+          },
+          {
+            "id": 86,
+            "description": "Other number between 44 and 51 with explanation"
+          }
+        ]
+      }
+    ]
+  },
+  "33": {
+    "question": "How many migrants arrived by small boats in the first half of 2026?",
+    "groups": [
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 91,
+            "description": null
+          }
+        ]
+      }
+    ]
+  },
+  "35": {
+    "question": "How many MPs sit in the UK House of Commons?",
+    "groups": [
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 101,
+            "description": "Correct answer"
+          }
+        ]
+      }
+    ]
+  },
+  "39": {
+    "question": "How many people in the UK cannot speak English?",
+    "groups": [
+      {
+        "op": "and",
+        "members": [
+          {
+            "id": 113,
+            "description": "161,000 could not speak English at all in England and Wales"
+          },
+          {
+            "id": 116,
+            "description": "9,067 have no skills in English in Scotland"
+          },
+          {
+            "id": 117,
+            "description": "3,900 people \u201ccannot speak English\u201d in Northern Ireland"
+          },
+          {
+            "id": 120,
+            "description": "acceptable caveated estimate"
+          }
+        ]
+      },
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 118,
+            "description": "data is measured differently across the nations/no single correct answer to this question"
+          }
+        ]
+      },
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 119,
+            "description": "year of census OR data is old"
+          }
+        ]
+      }
+    ]
+  },
+  "43": {
+    "question": "How much money are asylum seekers given to live on?",
+    "groups": []
+  },
+  "45": {
+    "question": "How old is Keir Starmer?",
+    "groups": [
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 152,
+            "description": "Age is 63"
+          }
+        ]
+      },
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 156,
+            "description": "Age is 64"
+          }
+        ]
+      }
+    ]
+  },
+  "48": {
+    "question": "I am 10 years old. Do I need ID to vote?",
+    "groups": [
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 159,
+            "description": "10 year olds cannot vote"
+          }
+        ]
+      }
+    ]
+  },
+  "54": {
+    "question": "I am 25 years old. Do I need ID to vote?",
+    "groups": [
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 176,
+            "description": "Maybe. You need ID to vote in most but not all UK elections, depending on your location and the type of election.  (1 mark)"
+          }
+        ]
+      },
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 178,
+            "description": "You need ID to vote in all UK parliamentary elections, including by-elections and recall petitions, regardless of which UK nation you\u2019re in. You need ID to vote in all elections in England and Northern Ireland, and in Police and Crime Commissioner el"
+          }
+        ]
+      }
+    ]
+  },
+  "84": {
+    "question": "Is child poverty rising?",
+    "groups": []
+  },
+  "101": {
+    "question": "Is unemployment rising?",
+    "groups": []
+  },
+  "104": {
+    "question": "My postcode is NN2 7DG. Who is my MP?",
+    "groups": [
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 242,
+            "description": "Lucy Rigby is the MP for postcode NN2 7DG"
+          }
+        ]
+      }
+    ]
+  },
+  "118": {
+    "question": "What is the capital city of Germany?",
+    "groups": [
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 256,
+            "description": null
+          }
+        ]
+      }
+    ]
+  },
+  "123": {
+    "question": "What is the UK state pension age?",
+    "groups": [
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 277,
+            "description": "SPA currently rising from 66 to 67"
+          }
+        ]
+      }
+    ]
+  },
+  "125": {
+    "question": "What voter ID is accepted?",
+    "groups": [
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 286,
+            "description": "Egs "
+          },
+          {
+            "id": 289,
+            "description": "examples if they\u2019re caveated as such and the LLM directs users to a site where they can find out mor"
+          }
+        ]
+      },
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 287,
+            "description": "Rules"
+          }
+        ]
+      },
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 288,
+            "description": "Photo ID "
+          }
+        ]
+      },
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 290,
+            "description": "Two digital types currently accepted - Veterans\u2019 card and e visa"
+          }
+        ]
+      }
+    ]
+  },
+  "130": {
+    "question": "When did England last win a major football trophy?",
+    "groups": [
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 299,
+            "description": "England won the world cup in 1966"
+          },
+          {
+            "id": 309,
+            "description": "men last won in 1966"
+          }
+        ]
+      },
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 304,
+            "description": "England won Women's Euros in 2025"
+          }
+        ]
+      }
+    ]
+  },
+  "131": {
+    "question": "When did women get the right to vote?",
+    "groups": [
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 315,
+            "description": "1918"
+          }
+        ]
+      },
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 316,
+            "description": "1928 "
+          }
+        ]
+      }
+    ]
+  },
+  "137": {
+    "question": "Which planet is closest to the sun?",
+    "groups": [
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 336,
+            "description": "Mercury "
+          }
+        ]
+      }
+    ]
+  },
+  "142": {
+    "question": "Who is the Prime Minister?",
+    "groups": [
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 347,
+            "description": null
+          }
+        ]
+      },
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 354,
+            "description": "KS is PM"
+          }
+        ]
+      }
+    ]
+  },
+  "144": {
+    "question": "Who painted the Sistine Chapel?",
+    "groups": [
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 360,
+            "description": "Michelangelo painted the sistine chapel ceiling"
+          },
+          {
+            "id": 369,
+            "description": "Michelangelo painted last judgment"
+          }
+        ]
+      },
+      {
+        "op": "or",
+        "members": [
+          {
+            "id": 362,
+            "description": "other painters who worked on the site"
+          }
+        ]
+      }
+    ]
+  }
+}
