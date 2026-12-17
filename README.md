@@ -40,3 +40,5 @@ Then run the extraction demo script:
 If you have access to the Gemini API, you should see a list of extracted atoms. Due to the non-deterministic nature of LLMs, you can expect a slightly different list each time.
 
 During the annotation period, the `run_for_day()` in `runner.py` was executed every day after the chatbot responses had been gathered. The resulting atomic facts, groups and source URLs were shown to the annotators in a simple UI.
+
+There is also a simple browser-based interactive data explorer; see [explorer/README.md](report-1/src/explorer/README.md)
