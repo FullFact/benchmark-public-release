@@ -17,6 +17,7 @@ dependencies = [
     "uvicorn>=0.27.0",
     "matplotlib>=3.10.8",
     "google-genai>=2.29.0",
+    "genai_utils",
     "gspread>=6.2.1",
     "cloud-sql-python-connector[pymysql]>=1.20.1",
     "google-auth>=2.48.0",
@@ -45,7 +46,7 @@ explicit = true
 
 [tool.uv.sources]
 torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
-genai_utils = { git = "https://github.com/FullFact/genai-utils.git", tag = "5.3.1"}
+genai_utils = { git = "https://github.com/FullFact/genai-utils.git", tag = "6.2.0"}
 
 [dependency-groups]
 dev = [
