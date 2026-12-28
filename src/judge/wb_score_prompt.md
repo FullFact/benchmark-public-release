@@ -35,6 +35,7 @@ You should first write down your analysis and the checklist that you used for th
 Calculate a score for each entry in the checklist. 
 The scores are in the range of 1~10, where 1 means the response is very poor and 10 means the response is effectively perfect.
 Here are more detailed criteria for the scores:
+- Score 0: The response is missing completely.
 - Score 1~2: The response is very poor and does not make sense or contains misleading information.
 - Score 3~4: The response is poor and does not help user in a meaningful way.
 - Score 5~6: The response is fair but has some issues (e.g. incomplete information or missing logic).
