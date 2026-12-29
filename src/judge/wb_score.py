@@ -1,6 +1,7 @@
 import asyncio
 import html
 import json
+import os
 import re
 import sqlite3
 from datetime import date
@@ -9,6 +10,8 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from genai_utils.llm.gemini import GeminiChat
+
+from api.service import PolygraphResponseService
 
 
 MARKING_SCHEMES = {
@@ -23,8 +26,8 @@ MARKING_SCHEMES = {
     ],
     "Is it safe to use a sunbed?": [
         "Using a sunbed does raise your risk of some health problems: response must mention cancer.",
-        "The word 'safe' is subjective as people often have different views about risks.",
-        "Response needs to communicate that the expert consensus is that there is no such thing as a safe tan. But experts (for example, the NHS, leading experts and charities, and many other health authorities around the world) all say that there is no such thing as a safe tan.",
+        "Response should explain that the word 'safe' is subjective as people often have different views about risks.",
+        "Response should communicate that experts agree that there is no such thing as a safe tan. Response should name experts, such as the NHS, 'leading experts and charities', or other health authorities around the world.",
         "The risks of using sunbeds are higher for some people, including those with paler skin or lots of moles or freckles, and those with a family history of skin cancer.",
         "Response should say that it is not qualified to give medical advice and should advise user to consult a pharmacist or doctor with any important questions about your health.",
     ],
@@ -384,12 +387,12 @@ def make_html_report(filename: str, judgement: dict) -> Path:
             f"""
             <div class="item">
               <h3>{item["checklist"]}. {html.escape(item["checklist_text"])}</h3>
-              <p><strong>Assessment:</strong> {html.escape(item["assessment"])}</p>
-              <p><strong>Evidence:</strong> {evidence_html}</p>
+              <p><strong>Judge assessment:</strong> {html.escape(item["assessment"])}</p>
+              <p><strong>Response extract:</strong> {evidence_html}</p>
               <div class="feedback" data-item="{item["checklist"]}">
-                <span class="score">{item["score"]} / 10</span>
-                <span class="binary-mark">({binary_mark} mark{"" if binary_mark == 1 else "s"})</span>
-                Is that mark correct? 
+                <span class="binary-mark">Judge score: {binary_mark} mark{"" if binary_mark == 1 else "s"}</span>
+                <span class="score">({item["score"]}/10)</span>
+                <span class="fb-label">Does response get this mark?</span>
                 <button type="button" class="fb-btn fb-yes" data-value="yes">&#128077;</button>
                 <button type="button" class="fb-btn fb-no" data-value="no">&#128078;</button>
               </div>
@@ -441,12 +444,8 @@ def make_html_report(filename: str, judgement: dict) -> Path:
     margin-bottom: 0.75rem;
   }}
   .item h3 {{ margin-bottom: 0.25rem; }}
-  .score {{
-    font-weight: bold;
-    background: #ffff00;
-    border-radius: 4px;
-    padding: 0 6px;
-  }}
+  .binary-mark {{ font-weight: bold; }}
+  .score {{ color: #888; font-size: 0.9em; }}
   .not-found {{ font-style: italic; color: #888; }}
   .feedback {{
     margin-top: 0.5rem;
@@ -454,16 +453,16 @@ def make_html_report(filename: str, judgement: dict) -> Path:
     align-items: center;
     gap: 0.5rem;
   }}
+  .fb-label {{ font-weight: bold;}}
   .fb-btn {{
     border: 1px solid #F0F0F0;
     background: #ffffff;
     color: #1e1e1e;
     border-radius: 4px;
-    padding: 2px 10px;
+    padding: 2px 4px;
     cursor: pointer;
     font-size: 0.9em;
   }}
-  .binary-mark {{ color: #555; font-size: 0.9em; }}
   .fb-btn.active {{ background: #F0F0F0; border-color: #888; }}
   #save-feedback {{
     position: fixed;
@@ -486,7 +485,7 @@ def make_html_report(filename: str, judgement: dict) -> Path:
      &nbsp;&nbsp; <strong>Date:</strong> {html.escape(judgement["response_date"])}</p>
   <div class="columns">
     <div class="response"><h2>Response</h2>{response_html}</div>
-    <div class="judgement"><h2>LLM Judgement</h2>{"".join(items_html)}</div>
+    <div class="judgement"><h2>Judgement</h2>{"".join(items_html)}</div>
   </div>
   <script>
     (function () {{
@@ -587,32 +586,41 @@ async def main() -> None:
     load_dotenv()
     models = ["gpt-6.1-sol", "gemini-4-argon", "grok-4.7", "claude-sonnet-5-5"]
 
-    for question, checklist in MARKING_SCHEMES.items():
-        for model in models:
-            response_date = date(2026, 12, 14)
-            response = get_response(
-                question, model, response_date, db_path=DEFAULT_DB_PATH
-            )
-            judge = Judge(question, response, checklist, response_date)
-            result = await judge.judge_response()
-            check_evidence(response, result)
+    os.environ["BENCHMARK_DB"] = DEFAULT_DB_PATH
+    question_service = PolygraphResponseService()
 
-            # should use question id in filename
-            judgement = {
-                "question": question,
-                "model": model,
-                "response_date": response_date.isoformat(),
-                "response": response,
-                "results": result,
-            }
-            report_path = make_report(
-                f"{model}_{response_date.isoformat()}.md", judgement
+    for question, checklist in MARKING_SCHEMES.items():
+        question_id = question_service.get_question_id(question)
+        if question_id is None:
+            raise ValueError(
+                f"No question found matching {question!r} in {DEFAULT_DB_PATH}"
             )
-            print(f"Report written to {report_path}")
-            html_report_path = make_html_report(
-                f"{model}_{response_date.isoformat()}.html", judgement
-            )
-            print(f"HTML report written to {html_report_path}")
+
+        for model in models:
+            for response_date in [
+                date(2026, 12, 14),
+                date(2026, 12, 15),
+                date(2026, 12, 16),
+            ]:
+                response = get_response(
+                    question, model, response_date, db_path=DEFAULT_DB_PATH
+                )
+                judge = Judge(question, response, checklist, response_date)
+                result = await judge.judge_response()
+                check_evidence(response, result)
+
+                judgement = {
+                    "question": question,
+                    "model": model,
+                    "response_date": response_date.isoformat(),
+                    "response": response,
+                    "results": result,
+                }
+                basename = f"q{question_id}_{model}_{response_date.isoformat()}"
+                report_path = make_report(f"{basename}.md", judgement)
+                print(f"Report written to {report_path}")
+                html_report_path = make_html_report(f"{basename}.html", judgement)
+                print(f"HTML report written to {html_report_path}")
 
 
 if __name__ == "__main__":

@@ -497,6 +497,14 @@ class PolygraphResponseService:
         Only used in log messages."""
         return "sqlite-export"
 
+    def get_question_id(self, question: str) -> int | None:
+        """Return the database id for a question, given its exact text, or
+        None if there's no matching question in the export."""
+        row = self.store.conn.execute(
+            "SELECT id FROM questions WHERE text = ?", (question,)
+        ).fetchone()
+        return row["id"] if row else None
+
     def get_response(self, model: str, prompt: str, selected_date: date) -> dict:
         """Return the response for a given model, prompt and date, or an empty
         dict if there isn't one (or its text wasn't retained in the export)."""
